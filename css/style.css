@@ -100,3 +100,44 @@ tr:hover td { background: #fcfdff; }
     .formulario__acoes { flex-wrap: wrap; }
     .rodape__conteudo { flex-direction: column; justify-content: center; padding: 18px 0; gap: 2px; text-align: center; }
 }
+
+/* Estiliza todos os botões dentro de formulários */
+form button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 18px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: var(--azul);
+    color: var(--branco);
+    font-size: 13px;
+    font-weight: 750;
+    white-space: nowrap;
+    box-shadow: 0 6px 15px rgba(37, 99, 235, .14);
+    transition: background-color .15s ease, transform .15s ease;
+}
+
+form button:hover {
+    background: var(--azul-escuro);
+    transform: translateY(-1px);
+}
+
+form button:active {
+    transform: translateY(0);
+}
+
+/* Mantém os botões pequenos da tabela (Excluir) intactos */
+.acoes form button {
+    height: auto;
+    padding: 7px 12px;
+    font-size: 12px;
+    background: #fff2f2;
+    color: #bd3535;
+    box-shadow: none;
+}
+
+.acoes form button:hover {
+    background: #ffe4e4;
+}

@@ -14,13 +14,19 @@ if (!$id || $id < 1 || $nome === '' || $categoria === '') {
     redirecionar('index.php');
 }
 
+if ($preco <= 0 || $quantidade <= 0) {
+    mensagem('erro', 'Não permitido números negativos.');
+    redirecionar('index.php');
+}
+
 try {
     $comando = $pdo->prepare(
-        'UPDATE produtos SET nome = :nome, categoria = :categoria, quantidade = :quantidade WHERE id = :id'
+        'UPDATE produtos SET nome = :nome, categoria = :categoria, preco = :preco, quantidade = :quantidade WHERE id = :id'
     );
     $comando->execute([
         ':nome' => $nome,
         ':categoria' => $categoria,
+        ':preco' => $preco,
         ':quantidade' => $quantidade,
         ':id' => $id,
     ]);
